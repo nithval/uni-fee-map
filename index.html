@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Non-EU tuition fees in Germany: university map</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<canvas id="map" aria-label="Map of public universities and colleges in Germany"></canvas>
+<header>
+  <h1>Non-EU <span>tuition fees</span></h1>
+  <p>Public unis and colleges in Germany. Tap a dot.</p>
+  <div class="tools"><button id="find" type="button">Search uni or city</button><select id="state" aria-label="Filter by state"><option value="">All states</option></select></div>
+  <ul class="key"><li><i class="c"></i>Charges some new non-EU students</li><li><i class="u"></i>Unclear</li><li><i class="n"></i>No fee found</li></ul>
+</header>
+<div id="zoom"><button type="button" data-z="1.6" aria-label="Zoom in">+</button><button type="button" data-z="0.625" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Show whole map">⌂</button></div>
+<footer>
+  <p><b>Checked 1 Jan 2027. Check the official page before you apply.</b> Public institutions only.</p>
+  <button id="about" type="button">What is left out &amp; map credits</button>
+</footer>
+
+<section id="list" class="sheet full" hidden>
+  <div class="bar"><input id="q" type="search" placeholder="Uni name or city" autocomplete="off" aria-label="Search unis"><button class="x" type="button" aria-label="Close">✕</button></div>
+  <div id="items" class="body"></div>
+  <button class="back" type="button">Back to the map</button>
+</section>
+<section id="card" class="sheet" hidden aria-live="polite">
+  <button class="x" type="button" aria-label="Close">✕</button>
+  <div id="cardbody" class="body"></div>
+  <button class="back" type="button">Back to the map</button>
+</section>
+<section id="info" class="sheet" hidden>
+  <button class="x" type="button" aria-label="Close">✕</button>
+  <div class="body">
+    <h2>About this map</h2>
+    <p>237 public universities and colleges, checked 1 Jan 2027 against law, ministry and university pages where we found them. Of the “no fee found” cards, 67 rest on weak or indirect sources (linked as “Indirect source”). Fees shown are per semester. <b>Check the official page before you apply.</b></p>
+    <h3>What the colours mean</h3>
+    <ul>
+      <li><b>Red:</b> charges some new students from outside the EU/EEA (sometimes only in some programmes). Exemptions exist.</li>
+      <li><b>Grey:</b> unclear.</li>
+      <li><b>Pale:</b> no fee found. That is not a promise.</li>
+    </ul>
+    <h3>Left out</h3>
+    <ul>
+      <li>Private and church-run institutions.</li>
+      <li>Police and public-administration colleges, and the Bundeswehr universities.</li>
+      <li>The semester contribution, fees that all students pay, second-degree and long-term fees, paid continuing-education programmes and application fees are not counted in the colour.</li>
+    </ul>
+    <p>Rules change. Several fees start in 2027 or later.</p>
+    <h3>Credits</h3>
+    <p>Imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0; NASA Blue Marble and Landsat WELD (NASA/USGS, via NASA GIBS). Borders: Natural Earth (public domain). University list: German Wikipedia (CC BY-SA 4.0) and Wikidata (CC0). Fonts: Inter and Instrument Serif (SIL OFL).</p>
+  </div>
+  <button class="back" type="button">Back to the map</button>
+</section>
+<script src="data.js"></script>
+<script src="borders.js"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
